@@ -1,6 +1,10 @@
 from rest_framework import serializers
+from rest_framework.fields import SerializerMethodField
+from rest_framework.serializers import ModelSerializer
+
 from .models import Course, Lesson, Subscription
 from .validators import validate_links
+
 
 class LessonSerializer(serializers.ModelSerializer):
     video_url = serializers.CharField(validators=[validate_links])
@@ -38,3 +42,30 @@ class CourseSerializer(serializers.ModelSerializer):
             "info_lessons",
             "is_subscribed"
         )
+
+class CourseDetailSerializer(ModelSerializer):
+    count_catalog_with_same = SerializerMethodField()
+
+    def get_count_catalog_with_same(self, course):
+        return Course.objects.filter(lesson=course.lesson).count()
+
+    class Meta:
+        model = Course
+        fields = ("title", "description", "count_catalog_with_same")
+
+    lessons = LessonSerializer(many=True, read_only=True, source='lesson_set')
+    subscription = SerializerMethodField()
+
+    def get_subscription(self, course):
+        user = self.context['request'].user
+        return Subscription.objects.all().filter(user=user).filter(course=course).exists()
+
+    class Meta:
+        model = Course
+        fields = ('lessons', 'subscription')
+
+
+class SubscriptionSerializer(ModelSerializer):
+    class Meta:
+        model = Subscription
+        fields = ("status_of_subscription",)

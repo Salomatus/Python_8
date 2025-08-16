@@ -3,8 +3,9 @@ from rest_framework.routers import SimpleRouter
 
 from catalogs.apps import CatalogsConfig
 from catalogs.views import (CourseViewSet, HomePageView, LessonCreateApiView,
-                       LessonDestroyApiView, LessonListApiView,
-                       LessonRetrieveApiView, LessonUpdateApiView, SubscriptionAPIView)
+                            LessonDestroyApiView, LessonListApiView,
+                            LessonRetrieveApiView, LessonUpdateApiView,
+                            SubscriptionAPIView)
 
 app_name = CatalogsConfig.name
 
