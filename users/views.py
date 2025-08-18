@@ -19,9 +19,12 @@ class PaymentViewSet(viewsets.ModelViewSet):
     serializer_class = PaymentSerializer
     filter_backends = [DjangoFilterBackend, filters.OrderingFilter]
     filterset_fields = (
+        "user",
+        "date",
         "paid_course",
         "paid_lesson",
-        "type",
+        "amount",
+        "payment_type",
     )
     ordering_fields = ("payment_date",)
 
