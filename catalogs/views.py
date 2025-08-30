@@ -7,17 +7,12 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
 
-import catalogs.serializers
 from users.permissions import IsModer, IsOwner
 
 from .models import Course, Lesson, Subscription
 from .paginations import CustomPagination
 from .serializers import (CourseDetailSerializer, CourseSerializer,
                           LessonSerializer)
-
-
-class HomePageView(TemplateView):
-    template_name = "home.html"
 
 
 class CourseViewSet(ModelViewSet):
@@ -31,7 +26,6 @@ class CourseViewSet(ModelViewSet):
         return CourseSerializer
 
 
-
     def perform_create(self, serializer):
         """Привязка курса к авторизованному пользователю"""
         course = serializer.save()
@@ -40,16 +34,6 @@ class CourseViewSet(ModelViewSet):
 
 
     def get_permissions(self):
-        if self.action == "create":
-            self.permission_classes = (~IsModer,)
-        elif self.action in ["update", "retrieve"]:
-            self.permission_classes = (IsModer | IsOwner,)
-        elif self.action == "destroy":
-            self.permission_classes = (~IsModer | IsOwner,)
-        return super().get_permissions()
-
-
-    def get_permission(self):
         if self.action == "create":
             self.permission_classes = (~IsModer,)
         elif self.action in ["update", "retrieve"]:

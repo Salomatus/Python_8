@@ -6,6 +6,7 @@ from rest_framework.generics import (CreateAPIView, DestroyAPIView,
                                      UpdateAPIView)
 from rest_framework.permissions import AllowAny
 
+from catalogs.paginations import CustomPagination
 from .models import Payment, User
 from .serializers import PaymentSerializer, UserSerializer
 
@@ -27,6 +28,7 @@ class PaymentViewSet(viewsets.ModelViewSet):
         "payment_type",
     )
     ordering_fields = ("payment_date",)
+    pagination_class = CustomPagination
 
 
 class UserCreateAPIView(CreateAPIView):
@@ -43,6 +45,7 @@ class UserCreateAPIView(CreateAPIView):
 class UserListAPIView(ListAPIView):
     serializer_class = UserSerializer
     queryset = User.objects.all()
+    pagination_class = CustomPagination
 
 
 class UserRetrieveAPIView(RetrieveAPIView):

@@ -18,7 +18,7 @@ class CourseSerializer(serializers.ModelSerializer):
     count_of_lessons = serializers.SerializerMethodField()
     info_lessons = LessonSerializer(source='lesson_set', many=True,read_only=True)
     is_subscribed = serializers.SerializerMethodField()
-
+    name = serializers.CharField(validators=[validate_links])
     def get_count_of_lessons(self, obj):
         return obj.lesson_set.count()
 
