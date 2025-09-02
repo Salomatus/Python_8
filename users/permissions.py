@@ -16,6 +16,7 @@ class IsOwner(permissions.BasePermission):
             return True
         return False
 
+
 class IsModer(permissions.BasePermission):
     """Проверяет, что пользователь состоит в группе модераторов"""
 

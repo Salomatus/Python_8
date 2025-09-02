@@ -11,14 +11,15 @@ class LessonSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Lesson
-        fields = ["id","title", "course","owner","video_url"]
+        fields = ["id", "title", "course", "owner", "video_url"]
 
 
 class CourseSerializer(serializers.ModelSerializer):
     count_of_lessons = serializers.SerializerMethodField()
-    info_lessons = LessonSerializer(source='lesson_set', many=True,read_only=True)
+    info_lessons = LessonSerializer(source="lesson_set", many=True, read_only=True)
     is_subscribed = serializers.SerializerMethodField()
     name = serializers.CharField(validators=[validate_links])
+
     def get_count_of_lessons(self, obj):
         return obj.lesson_set.count()
 
@@ -40,8 +41,9 @@ class CourseSerializer(serializers.ModelSerializer):
             "preview",
             "count_of_lessons",
             "info_lessons",
-            "is_subscribed"
+            "is_subscribed",
         )
+
 
 class CourseDetailSerializer(ModelSerializer):
     count_catalog_with_same = SerializerMethodField()
@@ -53,16 +55,18 @@ class CourseDetailSerializer(ModelSerializer):
         model = Course
         fields = ("title", "description", "count_catalog_with_same")
 
-    lessons = LessonSerializer(many=True, read_only=True, source='lesson_set')
+    lessons = LessonSerializer(many=True, read_only=True, source="lesson_set")
     subscription = SerializerMethodField()
 
     def get_subscription(self, course):
-        user = self.context['request'].user
-        return Subscription.objects.all().filter(user=user).filter(course=course).exists()
+        user = self.context["request"].user
+        return (
+            Subscription.objects.all().filter(user=user).filter(course=course).exists()
+        )
 
     class Meta:
         model = Course
-        fields = ('lessons', 'subscription')
+        fields = ("lessons", "subscription")
 
 
 class SubscriptionSerializer(ModelSerializer):

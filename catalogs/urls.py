@@ -1,5 +1,5 @@
 from django.urls import path
-from rest_framework.routers import DefaultRouter
+from rest_framework.routers import SimpleRouter
 
 from catalogs.apps import CatalogsConfig
 from catalogs.views import (CourseViewSet, LessonCreateApiView,
@@ -7,12 +7,11 @@ from catalogs.views import (CourseViewSet, LessonCreateApiView,
                             LessonRetrieveApiView, LessonUpdateApiView,
                             SubscriptionAPIView)
 
-
 app_name = CatalogsConfig.name
 
 
-router = DefaultRouter()
-router.register("course", CourseViewSet, basename="course")
+router = SimpleRouter()
+router.register("", CourseViewSet, basename="course")
 
 urlpatterns = [
     path("lessons/", LessonListApiView.as_view(), name="lessons_list"),
@@ -27,4 +26,4 @@ urlpatterns = [
         "lessons/<int:pk>/update/", LessonUpdateApiView.as_view(), name="lessons_update"
     ),
     path("subscribe/", SubscriptionAPIView.as_view(), name="subscribe"),
-]+ router.urls
+] + router.urls

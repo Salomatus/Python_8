@@ -1,4 +1,5 @@
 from django.views.generic import TemplateView
+from drf_yasg.utils import swagger_auto_schema
 from rest_framework.generics import (CreateAPIView, DestroyAPIView,
                                      ListAPIView, RetrieveAPIView,
                                      UpdateAPIView, get_object_or_404)
@@ -16,8 +17,8 @@ from .serializers import (CourseDetailSerializer, CourseSerializer,
 
 
 class CourseViewSet(ModelViewSet):
-    serializer_class = CourseSerializer
     queryset = Course.objects.all()
+    serializer_class = CourseSerializer
     pagination_class = CustomPagination
 
     def get_serializer_class(self):
@@ -25,13 +26,11 @@ class CourseViewSet(ModelViewSet):
             return CourseDetailSerializer
         return CourseSerializer
 
-
     def perform_create(self, serializer):
         """Привязка курса к авторизованному пользователю"""
         course = serializer.save()
         course.owner = self.request.user
         course.save()
-
 
     def get_permissions(self):
         if self.action == "create":
@@ -52,6 +51,7 @@ class LessonCreateApiView(CreateAPIView):
         lesson = serializer.save()
         lesson.owner = self.request.user
         lesson.save()
+
 
 class LessonListApiView(ListAPIView):
     serializer_class = LessonSerializer
@@ -74,6 +74,7 @@ class LessonUpdateApiView(UpdateAPIView):
 class LessonDestroyApiView(DestroyAPIView):
     queryset = Lesson.objects.all()
     permission_classes = [IsAuthenticated, IsOwner | ~IsModer]
+
 
 class SubscriptionAPIView(APIView):
     permission_classes = [IsAuthenticated]
