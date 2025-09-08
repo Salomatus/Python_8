@@ -11,7 +11,7 @@ class LessonSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Lesson
-        fields = ["id", "title", "course", "owner", "video_url"]
+        fields = ["id", "title", "picture", "course", "owner", "video_url"]
 
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -39,9 +39,12 @@ class CourseSerializer(serializers.ModelSerializer):
             "title",
             "description",
             "preview",
+            "owner",
             "count_of_lessons",
             "info_lessons",
             "is_subscribed",
+            "id",
+            "price",
         )
 
 
@@ -50,10 +53,6 @@ class CourseDetailSerializer(ModelSerializer):
 
     def get_count_catalog_with_same(self, course):
         return Course.objects.filter(lesson=course.lesson).count()
-
-    class Meta:
-        model = Course
-        fields = ("title", "description", "count_catalog_with_same")
 
     lessons = LessonSerializer(many=True, read_only=True, source="lesson_set")
     subscription = SerializerMethodField()
@@ -66,7 +65,7 @@ class CourseDetailSerializer(ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ("lessons", "subscription")
+        fields = ("title", "description", "count_catalog_with_same","lessons", "subscription","id","price",)
 
 
 class SubscriptionSerializer(ModelSerializer):
